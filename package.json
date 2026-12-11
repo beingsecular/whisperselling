@@ -1,0 +1,19 @@
+{
+  "name": "whisperselling-chat",
+  "version": "1.0.0",
+  "description": "Whisper - Private Couple Rooms, Random Match, View-Once Images, Voice Notes & WebRTC Voice/Video Calling for whisperselling.xyz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "socket.io": "^4.8.1"
+  },
+  "author": "@Be5ng (https://t.me/Be5ng)"
+}

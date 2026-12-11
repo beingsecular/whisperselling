@@ -1,0 +1,17 @@
+{
+  "name": "Whisper Chat (whisperselling.xyz)",
+  "description": "Real-time Couple Room & Random Match Chat with View-Once Images, Voice Notes, and WebRTC Voice/Video Calls.",
+  "keywords": [
+    "chat",
+    "webrtc",
+    "socket.io",
+    "couple-room",
+    "video-call"
+  ],
+  "env": {
+    "ALLOWED_ORIGINS": {
+      "description": "Comma-separated allowed frontend origins (or * for all)",
+      "value": "*"
+    }
+  }
+}
