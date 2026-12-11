@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Whisper — Private Couple Rooms & Random Chat | whisperselling.xyz</title>
+  <meta name="description" content="Private Couple Rooms, Random Match, View-Once Photos, Voice Notes & HD Voice/Video Calls on whisperselling.xyz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Ambient Background -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== LOBBY VIEW ==================== -->
+  <main id="lobbyView" class="lobby-container">
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Whisper</span>
+          <span class="brand-domain">whisperselling.xyz</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="online-pill">
+          <span class="pulse-dot"></span>
+          <span id="onlineCount">1</span> online
+        </div>
+        <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="tg-badge" title="Contact @Be5ng on Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+          <span>@Be5ng</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">Zero Storage • End-to-End WebRTC • Instant</div>
+      <h1>Private moments &amp; <span class="gradient-text">instant vibes</span>.</h1>
+      <p class="hero-sub">Create a locked Couple Room or match with someone random. Send View-Once photos, Voice Notes, and make HD Voice &amp; Video calls.</p>
+
+      <div class="nickname-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <input type="text" id="nicknameInput" maxlength="24" placeholder="Enter your nickname (optional)..." autocomplete="off" />
+      </div>
+    </section>
+
+    <section class="mode-grid">
+      <!-- Couple Room Card -->
+      <div class="glass-card couple-card">
+        <div class="card-glow couple-glow"></div>
+        <div class="card-header">
+          <div class="card-icon rose">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <span class="chip">Private • Max 2</span>
+        </div>
+        <h2>Couple Room</h2>
+        <p>Create a secret 2-person room with a unique code or shareable link. Nobody else can enter.</p>
+
+        <button id="createRoomBtn" class="btn btn-primary btn-full">
+          <span>Create Couple Room</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <div class="divider"><span>or join with code</span></div>
+
+        <div class="join-row">
+          <input type="text" id="roomCodeInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off" />
+          <button id="joinRoomBtn" class="btn btn-secondary">Join</button>
+        </div>
+      </div>
+
+      <!-- Random Match Card -->
+      <div class="glass-card random-card">
+        <div class="card-glow violet-glow"></div>
+        <div class="card-header">
+          <div class="card-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="24" height="24">
+              <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <span class="chip violet-chip">Live Queue</span>
+        </div>
+        <h2>Random Match</h2>
+        <p>Instantly pair with a random person online. Skip anytime with one tap to meet someone new.</p>
+
+        <div class="feature-pills">
+          <span>🔥 View-Once Pics</span>
+          <span>🎙️ Voice Notes</span>
+          <span>📹 Video Call</span>
+        </div>
+
+        <button id="findRandomBtn" class="btn btn-violet btn-full">
+          <span>Start Random Match</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="lobby-footer">
+      <span>whisperselling.xyz • No logs, no history saved.</span>
+      <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="creator-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+        <strong>@Be5ng</strong>
+      </a>
+    </footer>
+  </main>
+
+  <!-- ==================== SEARCHING OVERLAY ==================== -->
+  <div id="searchingOverlay" class="modal-overlay hidden">
+    <div class="searching-box glass-card">
+      <div class="radar">
+        <div class="radar-ring"></div>
+        <div class="radar-ring delay-1"></div>
+        <div class="radar-core">⚡</div>
+      </div>
+      <h3>Finding someone awesome...</h3>
+      <p>Matching you with an online stranger on whisperselling.xyz</p>
+      <button id="cancelSearchBtn" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ==================== CHAT VIEW ==================== -->
+  <section id="chatView" class="chat-container hidden">
+    <!-- Chat Top Header -->
+    <header class="chat-header">
+      <div class="chat-partner-info">
+        <button id="leaveChatBtn" class="icon-btn" title="Leave Chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="partner-avatar" id="partnerAvatar">W</div>
+        <div class="partner-meta">
+          <div class="partner-name-row">
+            <h3 id="partnerName">Waiting for partner...</h3>
+            <span id="roomBadge" class="room-code-pill hidden" title="Click to copy invite link"></span>
+          </div>
+          <span id="partnerStatus" class="partner-status">Share room link to connect</span>
+        </div>
+      </div>
+
+      <div class="chat-actions">
+        <button id="audioCallBtn" class="icon-btn call-action" title="Voice Call" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </button>
+        <button id="videoCallBtn" class="icon-btn call-action" title="Video Call" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+        </button>
+        <button id="nextRandomBtn" class="btn btn-next hidden" title="Skip to Next Stranger">
+          Next ⏭
+        </button>
+        <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="tg-mini" title="@Be5ng on Telegram">
+          @Be5ng
+        </a>
+      </div>
+    </header>
+
+    <!-- Couple Waiting Banner -->
+    <div id="inviteBanner" class="invite-banner hidden">
+      <div>
+        <strong>Couple Room Ready!</strong>
+        <span>Share this code or invite link with your partner:</span>
+      </div>
+      <div class="invite-controls">
+        <code id="inviteCodeText">------</code>
+        <button id="copyInviteBtn" class="btn btn-primary btn-sm">Copy Invite Link</button>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="messagesList" class="messages-list"></div>
+
+    <!-- Typing Indicator -->
+    <div id="typingIndicator" class="typing-indicator hidden">
+      <span></span><span></span><span></span>
+      <small>Partner is typing...</small>
+    </div>
+
+    <!-- Voice Recording Bar -->
+    <div id="recordingBar" class="recording-bar hidden">
+      <div class="rec-left">
+        <span class="rec-dot"></span>
+        <span id="recTimer">0:00</span>
+        <span class="rec-label">Recording voice note...</span>
+      </div>
+      <div class="rec-actions">
+        <button id="cancelRecBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="sendRecBtn" class="btn btn-primary btn-sm">Send 🎙️</button>
+      </div>
+    </div>
+
+    <!-- Chat Input Bar -->
+    <footer id="chatInputBar" class="chat-input-bar">
+      <input type="file" id="imageInput" accept="image/*" class="hidden" />
+
+      <!-- View-Once Image Toggle Button -->
+      <button id="viewOnceBtn" class="icon-btn media-btn view-once-btn" title="Send One-Time View Image (Disappears after viewing)">
+        <span class="once-badge">1</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </button>
+
+      <!-- Normal Image Button -->
+      <button id="normalImgBtn" class="icon-btn media-btn" title="Send Normal Image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </button>
+
+      <input type="text" id="messageInput" placeholder="Write a message..." autocomplete="off" />
+
+      <!-- Voice Note Record Button -->
+      <button id="voiceRecordBtn" class="icon-btn media-btn" title="Record Voice Note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+
+      <!-- Send Text Button -->
+      <button id="sendMsgBtn" class="send-btn" title="Send Message">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== VIEW-ONCE IMAGE MODAL ==================== -->
+  <div id="viewOnceModal" class="modal-overlay hidden">
+    <div class="view-once-viewer">
+      <div class="vo-header">
+        <span class="vo-pill">🔥 View-Once Photo • Will disappear when closed</span>
+        <button id="closeViewOnceBtn" class="icon-btn close-vo">✕</button>
+      </div>
+      <div class="vo-img-wrap">
+        <img id="viewOnceImg" src="" alt="View Once" draggable="false" oncontextmenu="return false;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INCOMING CALL MODAL ==================== -->
+  <div id="incomingCallModal" class="modal-overlay hidden">
+    <div class="call-popup glass-card">
+      <div class="call-pulse-avatar">📞</div>
+      <h3 id="incomingCallTitle">Incoming Video Call</h3>
+      <p id="incomingCallerName">Partner is calling...</p>
+      <div class="call-popup-btns">
+        <button id="rejectCallBtn" class="call-circle-btn decline" title="Decline">✕</button>
+        <button id="acceptCallBtn" class="call-circle-btn accept" title="Accept">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACTIVE CALL OVERLAY ==================== -->
+  <div id="activeCallOverlay" class="call-overlay hidden">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay playsinline muted class="local-pip"></video>
+
+    <!-- Audio-only Call Visual -->
+    <div id="audioCallVisual" class="audio-call-visual hidden">
+      <div class="audio-avatar-ring">
+        <div class="audio-avatar-inner" id="audioCallAvatar">P</div>
+      </div>
+      <h2 id="audioCallPartner">Partner</h2>
+      <p id="callStatusText">Connecting...</p>
+    </div>
+
+    <div class="call-top-bar">
+      <span id="callTimer">00:00</span>
+      <span class="call-secure-tag">🔒 P2P Encrypted</span>
+    </div>
+
+    <div class="call-controls">
+      <button id="toggleMicBtn" class="call-ctrl-btn" title="Mute / Unmute">
+        🎙️
+      </button>
+      <button id="toggleCamBtn" class="call-ctrl-btn" title="Camera On / Off">
+        📹
+      </button>
+      <button id="endCallBtn" class="call-ctrl-btn end-call" title="End Call">
+        📞
+      </button>
+    </div>
+  </div>
+
+  <!-- Socket.IO Client from CDN (works seamlessly on both Vercel & Heroku) -->
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
